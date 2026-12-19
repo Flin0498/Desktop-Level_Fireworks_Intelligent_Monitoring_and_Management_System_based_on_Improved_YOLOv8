@@ -355,17 +355,17 @@ class MainWindow(QMainWindow):
             self.start_worker_for(cam)
 
     def select_video(self):
-        self.stop_all(clear_tables=False)
         file_path, _ = QFileDialog.getOpenFileName(self, "选择视频", "", "Videos (*.mp4 *.avi)")
         if file_path:
+            self.stop_all(clear_tables=False)
             cam = {"id": self.primary_cam_id, "name": self.primary_tile.name_label.text(), "source": file_path}
             self.start_worker_for(cam)
             self.lbl_status.setText("正在播放视频(主画面)...")
 
     def select_image(self):
-        self.stop_all(clear_tables=False)
         file_path, _ = QFileDialog.getOpenFileName(self, "选择图片", "", "Images (*.jpg *.png)")
         if file_path:
+            self.stop_all(clear_tables=False)
             results = self.model(file_path)[0]
             qt_img = CameraWorker.convert_cv_qt(results.plot())
             self.primary_tile.set_frame(qt_img)

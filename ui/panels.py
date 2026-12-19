@@ -149,7 +149,7 @@ def build_alarm_tab(window):
     window.alarm_search = QLineEdit()
     window.alarm_search.setPlaceholderText("搜索摄像头/时间")
     window.alarm_level = QComboBox()
-    window.alarm_level.addItems(["all", "confirm", "warn"])
+    window.alarm_level.addItems(["all", "confirm", "warn", "spreading"])
     window.alarm_search.textChanged.connect(window.refresh_alarm_table)
     window.alarm_level.currentTextChanged.connect(window.refresh_alarm_table)
     window.btn_export = QPushButton("导出")

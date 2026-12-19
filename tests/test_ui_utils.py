@@ -23,6 +23,15 @@ class TestUIUtils(unittest.TestCase):
         filtered = filter_alarm_events(events, text="", level="confirm")
         self.assertEqual(len(filtered), 1)
 
+    def test_filter_spreading_level(self):
+        events = [
+            {"camera": "cam01", "level": "confirm", "time": "12:00:01"},
+            {"camera": "cam02", "level": "spreading", "time": "12:05:00"},
+        ]
+        filtered = filter_alarm_events(events, text="", level="spreading")
+        self.assertEqual(len(filtered), 1)
+        self.assertEqual(filtered[0]["camera"], "cam02")
+
 
 if __name__ == "__main__":
     unittest.main()
