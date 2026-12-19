@@ -1,6 +1,6 @@
-# VisionScope Fire Guard
+# Desktop-Level_Fireworks_Intelligent_Monitoring_and_Management_System_based_on_Improved_YOLOv8
 
-基于改进 YOLOv8 的桌面级烟火智能监控管理系统（Desktop-Level Fireworks Intelligent Monitoring and Management System based on Improved YOLOv8）。
+基于改进 YOLOv8 的桌面级烟火智能监控管理系统。
 
 系统在普通电脑上运行，同时接入多路 USB 摄像头、网络摄像头（RTSP/HTTP）和本地视频，实时识别火焰（fire）与烟雾（smoke），并完成告警、留证、回放和通知。
 
@@ -53,7 +53,7 @@
 ### 2. 获取项目
 
 ```bash
-git clone https://github.com/Flin0498/Desktop-Level_Fireworks_Intelligent_Monitoring_and_Management_System_based_on_Improved_YOLOv8.git vision-scope-fire-guard
+git clone https://github.com/Flin0498/Desktop-Level_Fireworks_Intelligent_Monitoring_and_Management_System_based_on_Improved_YOLOv8.git
 ```
 
 ### 3. 一键启动
