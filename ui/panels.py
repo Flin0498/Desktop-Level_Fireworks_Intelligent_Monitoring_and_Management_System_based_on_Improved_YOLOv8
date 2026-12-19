@@ -77,6 +77,7 @@ def build_control_tab(window, theme, theme_name: str):
     window.conf_slider.setRange(0, 100)
     window.conf_slider.setValue(50)
     window.conf_slider.valueChanged.connect(window.update_conf)
+    window.conf_spin.valueChanged.connect(window.update_conf_from_spin)
     layout_param.addWidget(window.conf_slider)
     window.btn_advisor = QPushButton("智能阈值顾问")
     window.btn_advisor.clicked.connect(window.open_threshold_advisor)

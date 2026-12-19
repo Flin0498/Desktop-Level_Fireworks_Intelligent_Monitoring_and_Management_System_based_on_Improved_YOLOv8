@@ -100,7 +100,7 @@ class MainWindow(QMainWindow):
         self.primary_cam_id = self.camera_order[0] if self.camera_order else ""
 
         alarm_cfg = self.config.get("alarm", {})
-        self.conf_threshold = float(alarm_cfg.get("conf_threshold", 0.5))
+        self.conf_threshold = min(1.0, max(0.0, float(alarm_cfg.get("conf_threshold", 0.5))))
         self.hit_threshold = int(alarm_cfg.get("hit_threshold", 3))
         self.cooldown_seconds = int(alarm_cfg.get("cooldown_seconds", 10))
         self.interval_s = float(alarm_cfg.get("interval_s", 0.2))
@@ -192,6 +192,8 @@ class MainWindow(QMainWindow):
 
         self.setup_ui()
         self.setup_styles()
+        # 滑块与数值框同步到配置中的初始阈值
+        self.update_conf(int(round(self.conf_threshold * 100)))
         self.toasts = ToastManager(self)
 
         # 从数据库恢复历史告警到 UI
@@ -434,12 +436,21 @@ class MainWindow(QMainWindow):
         save_cameras(str(CONFIG_PATH), self.cameras)
         self.build_grid()
 
-    def update_conf(self):
-        val = self.conf_slider.value()
-        self.conf_spin.setValue(val)
+    def update_conf(self, val: int | None = None):
+        if val is None:
+            val = self.conf_slider.value()
+        val = int(val)
+        for widget in (self.conf_slider, self.conf_spin):
+            if widget.value() != val:
+                widget.blockSignals(True)
+                widget.setValue(val)
+                widget.blockSignals(False)
         self.conf_threshold = val / 100.0
         for worker in self.workers.values():
             worker.conf_threshold = self.conf_threshold
+
+    def update_conf_from_spin(self, val: int):
+        self.update_conf(val)
 
     def start_worker_for(self, cam: dict) -> None:
         cam_id = cam.get("id")
@@ -721,6 +732,11 @@ class MainWindow(QMainWindow):
             cam_counts[cam] = cam_counts.get(cam, 0) + 1
         top_cam = max(cam_counts, key=cam_counts.get)
         self.lbl_alarm_top_cam.setText(f"最频繁: {top_cam} ({cam_counts[top_cam]}次)")
+        confs = [float(ev["max_conf"]) for ev in self.alarm_events if ev.get("max_conf")]
+        if confs:
+            self.lbl_alarm_avg_conf.setText(f"平均置信度: {sum(confs) / len(confs):.0%}")
+        else:
+            self.lbl_alarm_avg_conf.setText("平均置信度: -")
 
     # ---------- 日期选择 ----------
 
@@ -985,9 +1001,7 @@ class MainWindow(QMainWindow):
             btn_apply.setEnabled(False)
 
         def _apply():
-            self.conf_slider.setValue(rec_pct)
-            self.conf_spin.setValue(rec_pct)
-            self.update_conf()
+            self.update_conf(rec_pct)
             dialog.accept()
             if self.toasts:
                 self.toasts.show(f"阈值已调整为 {rec_pct}%", level="success")

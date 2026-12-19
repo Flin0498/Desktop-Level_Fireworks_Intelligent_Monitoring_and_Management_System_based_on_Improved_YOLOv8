@@ -56,8 +56,6 @@
 git clone https://github.com/Flin0498/Desktop-Level_Fireworks_Intelligent_Monitoring_and_Management_System_based_on_Improved_YOLOv8.git vision-scope-fire-guard
 ```
 
-本仓库为私有仓库，需使用有访问权限的 GitHub 账号。
-
 ### 3. 一键启动
 
 - **Windows：** 双击 `run.bat`
@@ -156,7 +154,7 @@ Anaconda 自带的 MSVC 运行库可能与 PyQt6 冲突，表现为启动时报 
 | ‖ 暂停全部 / ▶ 继续全部 | 暂停或恢复所有线程（快捷键 `Space`） |
 | ▤ 导入视频 | 选择 mp4 / avi 文件，在主画面播放并检测 |
 | ▦ 导入图片 | 选择 jpg / png 图片，在主画面做单张检测；最高置信度达到阈值时直接生成一条告警 |
-| 置信度滑块 | 范围 0~100，默认 50；拖动后立即作用于所有运行中的摄像头 |
+| 置信度滑块 / 数值框 | 范围 0~100，启动时取 `alarm.conf_threshold` 换算的百分数（默认 50）；两者联动，拖动滑块或修改数值框后立即作用于所有运行中的摄像头 |
 | ◉ 保存截图 | 保存主画面当前帧（快捷键 `Ctrl+S`） |
 | 切换浅色 / 切换深色 | 切换主题，并写回 `config.json` |
 
@@ -199,7 +197,7 @@ Anaconda 自带的 MSVC 运行库可能与 PyQt6 冲突，表现为启动时报 
 | 导出 | 将当前筛选结果导出为 CSV（UTF-8 BOM，可直接用 Excel 打开），快捷键 `Ctrl+E` |
 | 时间轴 | 24 小时告警分布，点击标记打开对应告警详情 |
 | 告警列表 | **单击**任意一行打开「告警详情」：显示时间、摄像头、等级、置信度、原图、标注图；有录像时可点击「▶ 播放告警录像」回放 |
-| 告警统计 | 当日总数、告警最多的摄像头 |
+| 告警统计 | 当日总数、告警最多的摄像头、平均置信度 |
 
 告警存储在 SQLite 中，程序重启后自动加载当天记录。
 
@@ -307,7 +305,7 @@ Anaconda 自带的 MSVC 运行库可能与 PyQt6 冲突，表现为启动时报 
 | `model_path` | 模型权重路径 | `best.pt` |
 | `output_dir` | 输出目录 | `results` |
 | `cameras` | 摄像头列表，每项含 `id`、`name`、`source` | `[]` |
-| `alarm.conf_threshold` | 启动时使用的置信度阈值；运行中拖动滑块后以滑块为准 | `0.5` |
+| `alarm.conf_threshold` | 启动时的置信度阈值（0~1），界面滑块与数值框据此初始化；运行中以界面调整后的值为准 | `0.5` |
 | `alarm.hit_threshold` | 连续命中次数 | `3` |
 | `alarm.cooldown_seconds` | 同一摄像头告警冷却秒数 | `10` |
 | `alarm.interval_s` | 每路推理间隔（秒） | `0.2` |
