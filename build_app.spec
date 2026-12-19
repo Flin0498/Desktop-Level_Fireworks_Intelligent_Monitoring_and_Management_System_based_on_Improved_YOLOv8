@@ -5,13 +5,13 @@ PyInstaller 打包配置 — 生成独立可执行程序
 使用方法:
   1. 安装 PyInstaller:  pip install pyinstaller
   2. 打包:             pyinstaller build_app.spec
-  3. 输出在 dist/VisionScope/ 目录
+  3. 输出在 dist/FireGuard/ 目录
 
 注意:
   - best.pt 模型文件会被打包进去（约 6~50MB）
   - 首次打包可能需要较长时间
-  - macOS 用户打包后在 dist/VisionScope/ 下双击 VisionScope 即可运行
-  - Windows 用户打包后在 dist/VisionScope/ 下双击 VisionScope.exe 即可运行
+  - macOS 用户打包后在 dist/FireGuard/ 下双击 FireGuard 即可运行
+  - Windows 用户打包后在 dist/FireGuard/ 下双击 FireGuard.exe 即可运行
 """
 
 import os
@@ -61,7 +61,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='VisionScope',
+    name='FireGuard',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -77,5 +77,5 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='VisionScope',
+    name='FireGuard',
 )

@@ -1,4 +1,6 @@
-# Desktop-Level_Fireworks_Intelligent_Monitoring_and_Management_System_based_on_Improved_YOLOv8
+# FireGuard
+
+Desktop-Level Fireworks Intelligent Monitoring and Management System based on Improved YOLOv8
 
 基于改进 YOLOv8 的桌面级烟火智能监控管理系统。
 
@@ -53,7 +55,7 @@
 ### 2. 获取项目
 
 ```bash
-git clone https://github.com/Flin0498/Desktop-Level_Fireworks_Intelligent_Monitoring_and_Management_System_based_on_Improved_YOLOv8.git
+git clone https://github.com/Flin0498/FireGuard.git
 ```
 
 ### 3. 一键启动
@@ -87,7 +89,7 @@ Anaconda 自带的 MSVC 运行库可能与 PyQt6 冲突，表现为启动时报 
 
 ## 首次使用：设置向导
 
-`config.json` 中没有任何摄像头时，程序启动后会自动弹出「VisionScope 设置向导」，此时「启动全部」按钮不可用。
+`config.json` 中没有任何摄像头时，程序启动后会自动弹出「FireGuard 设置向导」，此时「启动全部」按钮不可用。
 
 1. **欢迎页**：点击「下一步」。
 2. **添加摄像头**：在「选择添加方式」中选一种，可多次添加：
@@ -352,7 +354,7 @@ python -m pip install pyinstaller
 python -m PyInstaller build_app.spec --noconfirm
 ```
 
-输出在 `dist/VisionScope/`：Windows 双击 `VisionScope.exe`，macOS 双击 `VisionScope`。`best.pt` 与 `config.json` 会一并打包。
+输出在 `dist/FireGuard/`：Windows 双击 `FireGuard.exe`，macOS 双击 `FireGuard`。`best.pt` 与 `config.json` 会一并打包。
 
 ---
 

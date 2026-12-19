@@ -1,5 +1,5 @@
 #!/bin/bash
-# VisionScope 一键启动脚本 (macOS / Linux)
+# FireGuard 一键启动脚本 (macOS / Linux)
 # 使用方法: 在终端运行 bash run.sh
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -7,7 +7,7 @@ cd "$SCRIPT_DIR"
 
 echo ""
 echo "  =================================="
-echo "    VisionScope 校园火警监控系统"
+echo "    FireGuard"
 echo "  =================================="
 echo ""
 

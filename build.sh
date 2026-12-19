@@ -1,12 +1,12 @@
 #!/bin/bash
-# VisionScope 打包脚本 — 生成独立可执行程序
+# FireGuard 打包脚本 — 生成独立可执行程序
 # 使用方法: bash build.sh
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "=============================="
-echo "  VisionScope 打包工具"
+echo "  FireGuard 打包工具"
 echo "=============================="
 echo ""
 
@@ -26,7 +26,7 @@ if [ $? -eq 0 ]; then
     echo ""
     echo "=============================="
     echo "  打包成功!"
-    echo "  输出目录: dist/VisionScope/"
+    echo "  输出目录: dist/FireGuard/"
     echo "=============================="
 else
     echo ""

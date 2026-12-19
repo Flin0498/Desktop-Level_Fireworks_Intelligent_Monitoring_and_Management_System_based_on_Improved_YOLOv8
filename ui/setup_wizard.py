@@ -27,7 +27,7 @@ class SetupWizard(QDialog):
 
     def __init__(self, config_path: str, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("VisionScope 设置向导")
+        self.setWindowTitle("FireGuard 设置向导")
         self.resize(640, 480)
         self.setModal(True)
         self.config_path = config_path
@@ -71,12 +71,12 @@ class SetupWizard(QDialog):
         layout = QVBoxLayout(page)
         layout.setSpacing(16)
 
-        title = QLabel("欢迎使用 VisionScope")
+        title = QLabel("欢迎使用 FireGuard")
         title.setFont(QFont("Sans Serif", 18, QFont.Weight.Bold))
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
-        subtitle = QLabel("校园多路火警监控系统")
+        subtitle = QLabel("基于改进 YOLOv8 的桌面级烟火智能监控管理系统")
         subtitle.setFont(QFont("Sans Serif", 12))
         subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
         subtitle.setStyleSheet("color: #9ca3af;")

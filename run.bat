@@ -1,11 +1,11 @@
 @echo off
 chcp 65001 >nul 2>&1
-title VisionScope 校园火警监控系统
+title FireGuard
 cd /d "%~dp0"
 
 echo.
 echo   ==================================
-echo     VisionScope 校园火警监控系统
+echo     FireGuard
 echo   ==================================
 echo.
 

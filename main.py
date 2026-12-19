@@ -83,7 +83,7 @@ logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
-WINDOW_TITLE = "校园多路火警监控系统"
+WINDOW_TITLE = "FireGuard"
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -1274,7 +1274,7 @@ def run_headless():
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="校园多路火警监控系统")
+    parser = argparse.ArgumentParser(description="FireGuard")
     parser.add_argument("--headless", action="store_true", help="无头模式（仅推理+日志+通知，无 GUI）")
     args = parser.parse_args()
 
