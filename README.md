@@ -327,7 +327,7 @@ Anaconda 自带的 MSVC 运行库可能与 PyQt6 冲突，表现为启动时报 
 
 ## 模型文件
 
-- 默认模型：`best.pt`，YOLOv8n 结构，检测 2 类：`fire`、`smoke`，输入尺寸 640；
+- 默认模型：`best.pt`，基于改进的 YOLOv8，检测 2 类：`fire`、`smoke`，输入尺寸 640；
 - 更换模型：把新的 `.pt` 文件放入项目目录，修改 `config.json` 中的 `model_path`，重启程序；
 - 模型文件缺失或无法加载时，程序弹出「模型加载失败」并退出。
 
