@@ -4,6 +4,35 @@ import time
 import os
 from pathlib import Path
 from threading import Lock
+
+# Anaconda on Windows ships MSVC runtimes beside python.exe that break PyQt6
+# (WinError 127). Preload System32 runtimes, then load Qt DLLs with an altered
+# search path so Anaconda's copies are not preferred.
+if sys.platform == "win32":
+    import ctypes
+    _qt_bin = Path(sys.prefix) / "Lib" / "site-packages" / "PyQt6" / "Qt6" / "bin"
+    _sys32 = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+    _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    for _name in (
+        "ucrtbase.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "msvcp140.dll",
+        "msvcp140_1.dll",
+        "msvcp140_2.dll",
+    ):
+        _p = _sys32 / _name
+        if _p.exists():
+            _k32.LoadLibraryW(str(_p))
+    if _qt_bin.is_dir():
+        os.add_dll_directory(str(_qt_bin))
+        os.environ["PATH"] = str(_qt_bin) + os.pathsep + os.environ.get("PATH", "")
+        _LOAD_WITH_ALTERED_SEARCH_PATH = 0x00000008
+        for _name in ("Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll"):
+            _p = _qt_bin / _name
+            if _p.exists():
+                _k32.LoadLibraryExW(str(_p), None, _LOAD_WITH_ALTERED_SEARCH_PATH)
+
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel,
                              QVBoxLayout, QHBoxLayout, QPushButton,
                              QFileDialog, QDialog,
